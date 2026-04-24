@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: AI Creative Platform API
+  version: 1.0.0-phase1
+servers:
+  - url: /api
+paths:
+  /monitor/overview:
+    get:
+      summary: 获取监控概览
+      parameters:
+        - in: query
+          name: startTime
+          schema: { type: string, format: date-time }
+        - in: query
+          name: endTime
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: OK
+  /monitor/logs:
+    get:
+      summary: 调用明细列表
+      responses:
+        '200': { description: OK }
+  /novels:
+    get:
+      summary: 小说列表
+      responses:
+        '200': { description: OK }
+    post:
+      summary: 新建小说
+      responses:
+        '200': { description: OK }
+  /novels/{id}/outline:
+    put:
+      summary: 保存小说大纲
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+  /novels/{id}/chapters:
+    post:
+      summary: 新增章节
+      responses:
+        '200': { description: OK }
